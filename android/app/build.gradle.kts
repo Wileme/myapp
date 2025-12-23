@@ -4,23 +4,22 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
-fun localProperties(): java.util.Properties {
-    val properties = java.util.Properties()
-    val localPropertiesFile = rootProject.file("local.properties")
-    if (localPropertiesFile.exists()) {
-        properties.load(java.io.FileInputStream(localPropertiesFile))
-    }
-    return properties
+import java.util.Properties
+
+val localProperties = Properties()
+val localPropertiesFile = rootProject.file("local.properties")
+if (localPropertiesFile.exists()) {
+    localProperties.load(localPropertiesFile.inputStream())
 }
 
-val flutterVersionCode = localProperties().getProperty("flutter.versionCode")
-val flutterVersionName = localProperties().getProperty("flutter.versionName")
+val flutterVersionCode = localProperties.getProperty("flutter.versionCode") ?: "1"
+val flutterVersionName = localProperties.getProperty("flutter.versionName") ?: "1.0"
 
 android {
     namespace = "com.example.myapp"
-    compileSdk = 34
+    compileSdk = 36
 
-    ndkVersion = "26.1.10909125"
+    ndkVersion = "27.0.12077973"
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_1_8
@@ -38,7 +37,7 @@ android {
     defaultConfig {
         applicationId = "com.example.myapp"
         minSdk = 24
-        targetSdk = 34
+        targetSdk = 36
         versionCode = flutterVersionCode.toInt()
         versionName = flutterVersionName
 
